@@ -1,0 +1,71 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+float calcPartTimeNetSalary(float hours) {
+    float basicSalary = hours * 45.50;
+    float allowance = basicSalary * 0.10; 
+    return basicSalary + allowance; 
+}
+
+float calcPermanentNetSalary(float basicSalary) {
+    float allowance = basicSalary * 0.30; 
+    float deduction = basicSalary * 0.15; 
+    return basicSalary + allowance - deduction; 
+}
+
+int main() {
+    int totalWorkers;
+
+    cout << "Enter number of workers: ";
+    cin >> totalWorkers;
+    cin.ignore(); 
+
+    string name[100], status[100];
+    float basicSalary[100], netSalary[100];
+
+    for (int i = 0; i < totalWorkers; i++) {
+        cout << "\nEnter worker " << i + 1 << " name: ";
+        getline(cin, name[i]);
+
+        cout << "Enter worker status (permanent/part-time): ";
+        getline(cin, status[i]);
+
+        if (status[i] == "part-time") {
+            float hours;
+            cout << "Enter working hours: ";
+            cin >> hours;
+            cin.ignore();
+
+            basicSalary[i] = hours * 45.50; 
+            netSalary[i] = calcPartTimeNetSalary(hours);
+
+        } else if (status[i] == "permanent") {
+            cout << "Enter basic salary (must be above RM3000): ";
+            cin >> basicSalary[i];
+            cin.ignore();
+
+            if (basicSalary[i] < 3000) {
+                cout << "Basic salary must be above RM3000! Setting to RM3000 by default.\n";
+                basicSalary[i] = 3000;
+            }
+
+            netSalary[i] = calcPermanentNetSalary(basicSalary[i]);
+        } else {
+            cout << "Invalid status entered! Skipping this worker.\n";
+            basicSalary[i] = 0;
+            netSalary[i] = 0;
+        }
+    }
+
+    cout << "\n\n===== WORKER INFORMATION =====\n";
+    cout << "Name\t\tStatus\t\tBasic Salary(RM)\tNet Salary(RM)\n";
+    cout << "-------------------------------------------------------------\n";
+
+    for (int i = 0; i < totalWorkers; i++) {
+        cout << name[i] << "\t\t" << status[i] << "\t\t" 
+             << basicSalary[i] << "\t\t\t" << netSalary[i] << endl;
+    }
+
+    return 0;
+}  
